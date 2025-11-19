@@ -88,3 +88,7 @@ class TestNegativeBookings:
         #TODO Пытаемся обновить несуществующий ресурс через PUT
         try_update_deleted = auth_session.put(f'{BOOKING_URL}/{booking_id}')
         assert try_update_deleted.status_code == 400, "Бронирование обновлено!"
+
+        #TODO Пытаемся получить несуществующий ресурс через GET
+        try_get_deleted = auth_session.get(f'{BOOKING_URL}/{booking_id}')
+        assert try_get_deleted.status_code == 404, "Бронирование получено!"
